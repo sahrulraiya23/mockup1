@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Layanan - Puskesmas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #2d4a8e 0%, #1e3a6a 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .sidebar-logo-text h3 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .sidebar-logo-text p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .sidebar-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .topbar-menu {
+            font-size: 28px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .topbar-time {
+            font-size: 18px;
+            color: #999;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topbar-user-text {
+            text-align: right;
+        }
+
+        .topbar-user-text p:first-child {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .topbar-user-text p:last-child {
+            font-size: 16px;
+            color: #999;
+        }
+
+        .topbar-user-badge {
+            background: #2d4a8e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .topbar-user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #5b7dd4, #2d4a8e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content {
+            padding: 40px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb {
+            font-size: 18px;
+            color: #2d4a8e;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb a {
+            color: #2d4a8e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        /* ===== FORM CARD ===== */
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+
+        .form-card-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-group label .required {
+            color: #ef4444;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #bbb;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2d4a8e;
+            box-shadow: 0 0 0 3px rgba(45, 74, 142, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset {
+            background: #9ca3af;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #6b7280;
+        }
+
+        .btn-submit {
+            background: #2d4a8e;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #1e3a6a;
+        }
+
+        /* ===== TABLE CARD ===== */
+        .table-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .table-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .table-controls label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .table-controls select {
+            padding: 10px 12px;
+            font-size: 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .table-controls input {
+            padding: 10px 12px;
+            font-size: 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        thead {
+            background: #f3f4f6;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-size: 18px;
+            font-weight: 700;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        td {
+            padding: 16px;
+            font-size: 18px;
+            color: #4b5563;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-aktif {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .btn-edit:hover {
+            background: #fde68a;
+        }
+
+        .btn-delete {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .btn-delete:hover {
+            background: #e5e7eb;
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .pagination-info {
+            color: #666;
+        }
+
+        .pagination-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pagination-btn {
+            padding: 8px 12px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            color: #333;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .pagination-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .pagination-btn.active {
+            background: #2d4a8e;
+            color: white;
+            border-color: #2d4a8e;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+                padding: 15px;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px;
+            }
+
+            .sidebar-section-title,
+            .sidebar-menu {
+                display: none;
+            }
+
+            .topbar-menu {
+                display: block;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .table-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: 12px 8px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">H</div>
+            <div class="sidebar-logo-text">
+                <h3>Puskesmas</h3>
+                <p>Tawanga</p>
+            </div>
+        </div>
+
+        <div>
+            <p class="sidebar-section-title">Dashboard</p>
+            <ul class="sidebar-menu">
+                <li><a href="#">🏠 Dashboard</a></li>
+            </ul>
+
+            <p class="sidebar-section-title">Manajemen</p>
+            <ul class="sidebar-menu">
+                <li><a href="#">👥 Kelola Petugas</a></li>
+                <li><a href="#" class="active">📋 Kelola Layanan</a></li>
+                <li><a href="#">ℹ️ Informasi Puskesmas</a></li>
+            </ul>
+
+            <p class="sidebar-section-title">Laporan</p>
+            <ul class="sidebar-menu">
+                <li><a href="#">📊 Laporan Antrean</a></li>
+                <li><a href="#">📁 Data Rekam Medis</a></li>
+                <li><a href="#">📝 Log Aktivitas</a></li>
+            </ul>
+
+            <ul class="sidebar-menu"
+                style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <li><a href="#">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <div class="topbar-menu">☰</div>
+            <div class="topbar-right">
+                <div class="topbar-time">
+                    <div style="font-size: 16px; color: #666;">🕐 19:40:56 WITA</div>
+                    <div style="font-size: 14px; color: #999;">Saturday, 25 April 2026</div>
+                </div>
+                <div class="topbar-user">
+                    <div class="topbar-user-text">
+                        <p>Administrator</p>
+                    </div>
+                    <div class="topbar-user-badge">Administrator</div>
+                    <div class="topbar-user-avatar">A</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="#">Dashboard</a> / Layanan
+                </div>
+                <div class="page-title">
+                    ⚙️ Kelola Layanan
+                </div>
+            </div>
+
+            <!-- Main Layout -->
+            <div class="main-layout">
+                <!-- Form Card -->
+                <div class="form-card">
+                    <div class="form-card-title">➕ Tambah Layanan Baru</div>
+                    <form>
+                        <div class="form-group">
+                            <label for="nama">Nama Layanan <span class="required">*</span></label>
+                            <input type="text" id="nama" placeholder="Contoh: Poli Umum" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="keterangan">Keterangan</label>
+                            <textarea id="keterangan" placeholder="Keterangan layanan..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="aktif">Aktif</option>
+                                <option value="nonaktif">Non Aktif</option>
+                            </select>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="reset" class="btn btn-reset">Reset</button>
+                            <button type="submit" class="btn btn-submit">➕ Tambah</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Table Card -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <div class="table-title">📋 Daftar Layanan/Poli</div>
+                        <div class="table-controls">
+                            <label>Tampilkan</label>
+                            <select>
+                                <option>25</option>
+                                <option>50</option>
+                                <option>100</option>
+                            </select>
+                            <span style="color: #999;">entri</span>
+                            <span style="margin-left: 30px;">Cari:</span>
+                            <input type="text" placeholder="">
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>NAMA LAYANAN</th>
+                                <th>KETERANGAN</th>
+                                <th>STATUS</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Layanan Gawat Darurat</td>
+                                <td>Penanganan kondisi darurat dan emergensi</td>
+                                <td><span class="status-badge status-aktif">AKTIF</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn btn-edit">✏️</button>
+                                        <button class="action-btn btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Poli Anak/Imunisasi</td>
+                                <td>Pelayanan kesehatan anak dan program imunisasi</td>
+                                <td><span class="status-badge status-aktif">AKTIF</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn btn-edit">✏️</button>
+                                        <button class="action-btn btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Poli Gigi</td>
+                                <td>Pelayanan kesehatan gigi dan mulut</td>
+                                <td><span class="status-badge status-aktif">AKTIF</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn btn-edit">✏️</button>
+                                        <button class="action-btn btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Poli Gizi</td>
+                                <td>Konsultasi dan penanganan masalah gizi</td>
+                                <td><span class="status-badge status-aktif">AKTIF</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn btn-edit">✏️</button>
+                                        <button class="action-btn btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Poli KIA/KB</td>
+                                <td>Kesehatan ibu, anak, dan keluarga berencana</td>
+                                <td><span class="status-badge status-aktif">AKTIF</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn btn-edit">✏️</button>
+                                        <button class="action-btn btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Poli TB/Penyakit Menular</td>
+                                <td>Pelayanan dan penanganan tuberkulosis serta penyakit menular lainnya</td>
+                                <td><span class="status-badge status-aktif">AKTIF</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn btn-edit">✏️</button>
+                                        <button class="action-btn btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Poli Umum</td>
+                                <td>Pelayanan kesehatan dasar untuk usia 5-59 tahun</td>
+                                <td><span class="status-badge status-aktif">AKTIF</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn btn-edit">✏️</button>
+                                        <button class="action-btn btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="pagination">
+                        <div class="pagination-info">Menampilkan 1 sampai 7 dari 7 entri</div>
+                        <div class="pagination-buttons">
+                            <button class="pagination-btn">Sebelumnya</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">Selanjutnya</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

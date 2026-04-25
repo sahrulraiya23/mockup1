@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Puskesmas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .topbar-menu {
+            font-size: 28px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .topbar-time {
+            font-size: 18px;
+            color: #999;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topbar-user-text {
+            text-align: right;
+        }
+
+        .topbar-user-text p:first-child {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .topbar-user-text p:last-child {
+            font-size: 16px;
+            color: #999;
+        }
+
+        .topbar-user-badge {
+            background: #2d4a8e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content {
+            padding: 40px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #999;
+        }
+
+        /* ===== METRIC CARDS ===== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid #2d4a8e;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .metric-card.blue {
+            border-left-color: #2d4a8e;
+        }
+
+        .metric-card.green {
+            border-left-color: #4ade80;
+        }
+
+        .metric-card.cyan {
+            border-left-color: #06b6d4;
+        }
+
+        .metric-card.gray {
+            border-left-color: #9ca3af;
+        }
+
+        .metric-card.red {
+            border-left-color: #ef4444;
+        }
+
+        .metric-card.yellow {
+            border-left-color: #f59e0b;
+        }
+
+        .metric-card.purple {
+            border-left-color: #8b5cf6;
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .metric-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-icon {
+            font-size: 36px;
+            opacity: 0.5;
+        }
+
+        .metric-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .metric-unit {
+            font-size: 18px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* ===== CHARTS SECTION ===== */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-placeholder {
+            background: #f9fafb;
+            border: 2px dashed #e5e7eb;
+            border-radius: 8px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #999;
+            font-size: 18px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+                padding: 15px;
+            }
+
+            .sidebar-logo-text h3 {
+                font-size: 18px;
+            }
+
+            .sidebar-menu a {
+                font-size: 16px;
+                padding: 10px 12px;
+            }
+
+            .content {
+                padding: 30px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px;
+            }
+
+            .sidebar-section-title,
+            .sidebar-menu {
+                display: none;
+            }
+
+            .topbar-menu {
+                display: block;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-card {
+                padding: 20px;
+            }
+
+            .metric-value {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">H</div>
+            <div class="sidebar-logo-text">
+                <h3>Puskesmas</h3>
+                <p>Tawanga</p>
+            </div>
+        </div>
+
+        <div>
+            <p class="sidebar-section-title">Dashboard</p>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active">🏠 Dashboard</a></li>
+            </ul>
+
+            <p class="sidebar-section-title">Manajemen</p>
+            <ul class="sidebar-menu">
+                <li><a href="#">👥 Kelola Petugas</a></li>
+                <li><a href="#">📋 Kelola Layanan</a></li>
+                <li><a href="#">ℹ️ Informasi Puskesmas</a></li>
+            </ul>
+
+            <p class="sidebar-section-title">Laporan</p>
+            <ul class="sidebar-menu">
+                <li><a href="#">📊 Laporan Antrean</a></li>
+                <li><a href="#">📁 Data Rekam Medis</a></li>
+                <li><a href="#">📝 Log Aktivitas</a></li>
+            </ul>
+
+            <ul class="sidebar-menu"
+                style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <li><a href="#">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <div class="topbar-menu">☰</div>
+            <div class="topbar-right">
+                <div class="topbar-time">
+                    <div style="font-size: 16px; color: #666;">🕐 19:40:39 WITA</div>
+                    <div style="font-size: 14px; color: #999;">Saturday, 25 April 2026</div>
+                </div>
+                <div class="topbar-user">
+                    <div class="topbar-user-text">
+                        <p>Administrator</p>
+                        <p>Admin</p>
+                    </div>
+                    <div class="topbar-user-badge">Administrator</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <div class="page-title">💙 Dashboard Admin</div>
+                    <div class="page-subtitle">Dashboard</div>
+                </div>
+            </div>
+
+            <!-- Metrics Grid Row 1 -->
+            <div class="metrics-grid">
+                <div class="metric-card blue">
+                    <div class="metric-header">
+                        <div class="metric-label">Total Kunjungan Hari Ini</div>
+                        <div class="metric-icon">👥</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card green">
+                    <div class="metric-header">
+                        <div class="metric-label">Pasien Baru Hari Ini</div>
+                        <div class="metric-icon">➕</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card cyan">
+                    <div class="metric-header">
+                        <div class="metric-label">Pasien Lama Hari Ini</div>
+                        <div class="metric-icon">👤</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card gray">
+                    <div class="metric-header">
+                        <div class="metric-label">Total Pasien Terdaftar</div>
+                        <div class="metric-icon">📋</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                    <div class="metric-unit">Data rikam medis</div>
+                </div>
+            </div>
+
+            <!-- Metrics Grid Row 2 -->
+            <div class="metrics-grid">
+                <div class="metric-card red">
+                    <div class="metric-header">
+                        <div class="metric-label">Prioritas</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card yellow">
+                    <div class="metric-header">
+                        <div class="metric-label">Menunggu</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card purple">
+                    <div class="metric-header">
+                        <div class="metric-label">Dipanggil</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card green">
+                    <div class="metric-header">
+                        <div class="metric-label">Selesai</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-label">Dilewati/Batal</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+
+                <div class="metric-card cyan">
+                    <div class="metric-header">
+                        <div class="metric-label">Rata Tunggu</div>
+                    </div>
+                    <div class="metric-value">0</div>
+                    <div class="metric-unit">mnt</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-title">📊 Kunjungan 7 Hari Terakhir</div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2d4a8e;"></div>
+                            <span>Total</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color"
+                                style="background: #4ade80; border: 2px dashed #4ade80; background: transparent;"></div>
+                            <span>Pasien Baru</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color"
+                                style="background: #06b6d4; border: 2px dotted #06b6d4; background: transparent;"></div>
+                            <span>Pasien Lama</span>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder">📈 Grafik Kunjungan</div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">🥧 Komposisi Pasien Hari Ini</div>
+                    <div class="chart-placeholder" style="min-height: 350px;">🥧 Diagram Pie</div>
+                    <div style="text-align: center; color: #999; font-size: 16px; margin-top: 15px;">Belum ada data hari
+                        ini</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Antrean Publik - Puskesmas Tawanga</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a2332;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(180deg, #2d5aa8 0%, #1e3f7f 100%);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #4a7ec0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-logo {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .header-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .header-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header-time {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header-date {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ===== ALERT BAR ===== */
+        .alert-bar {
+            background: #2a2a2a;
+            padding: 12px 40px;
+            border-bottom: 2px solid #4a4a4a;
+            font-size: 18px;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .alert-icon {
+            margin-right: 10px;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 30px;
+            padding: 40px;
+            flex: 1;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: linear-gradient(135deg, #2a3f5f 0%, #1f2d3d 100%);
+            border: 2px solid #4a6a9a;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 550px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(74, 106, 154, 0.5);
+        }
+
+        /* ===== NOMOR DIPANGGIL CARD ===== */
+        .card-current {
+            background: linear-gradient(135deg, #1e5ba8 0%, #144080 100%);
+            border: 3px solid #2d7ec0;
+        }
+
+        .queue-number {
+            font-size: 120px;
+            font-weight: 700;
+            color: #5eb3ff;
+            text-align: center;
+            margin: 40px 0;
+            font-family: 'Arial', sans-serif;
+            text-shadow: 0 4px 12px rgba(94, 179, 255, 0.3);
+        }
+
+        .queue-info {
+            text-align: center;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .queue-patient {
+            margin-top: 15px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .queue-service {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .queue-service-icon {
+            font-size: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .badge-priority {
+            background: #ef4444;
+            color: white;
+        }
+
+        .queue-time {
+            margin-top: 20px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* ===== ANTREAN BERIKUTNYA CARD ===== */
+        .card-next {
+            background: linear-gradient(135deg, #5a4a2a 0%, #3a2a1a 100%);
+            border: 2px solid #8a6a4a;
+        }
+
+        .card-next .card-header {
+            color: #ffd700;
+            border-bottom-color: rgba(138, 106, 74, 0.5);
+        }
+
+        .queue-list {
+            list-style: none;
+        }
+
+        .queue-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #f59e0b;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .queue-item-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+
+        .queue-item-status {
+            background: #f59e0b;
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .queue-item-info {
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .queue-item-service {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .queue-item-time {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+
+        /* ===== STATISTIK CARD ===== */
+        .card-stats {
+            background: linear-gradient(135deg, #1a5a3a 0%, #0f3a2a 100%);
+            border: 2px solid #2a7a5a;
+        }
+
+        .card-stats .card-header {
+            color: #4ade80;
+            border-bottom-color: rgba(42, 122, 90, 0.5);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-value.total {
+            color: #5eb3ff;
+        }
+
+        .stat-value.waiting {
+            color: #fbbf24;
+        }
+
+        .stat-value.completed {
+            color: #4ade80;
+        }
+
+        .stat-value.priority {
+            color: #ef4444;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-completed {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .completed-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .completed-list {
+            list-style: none;
+        }
+
+        .completed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 18px;
+        }
+
+        .completed-item:last-child {
+            border-bottom: none;
+        }
+
+        .completed-number {
+            color: #4ade80;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .completed-service {
+            flex: 1;
+            margin: 0 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .completed-time {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1a2332;
+            padding: 15px 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1400px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .header-title {
+                font-size: 24px;
+            }
+
+            .header-time {
+                font-size: 36px;
+            }
+
+            .header-date {
+                font-size: 16px;
+            }
+
+            .queue-number {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <div class="header-logo">📋</div>
+            <div>
+                <div class="header-title">UPTD Puskesmas Tawanga</div>
+                <div class="header-subtitle">
+                    📍Jl. Puskesmas No. 1, Kec. Konawe, Kab. Konawe, Sulawesi Tenggara | ⏰Senin - Sabtu: 08.00 - 14.00 WITA
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-time">22:58:51</div>
+            <div class="header-date">Friday, 24 April 2026 WITA</div>
+        </div>
+    </div>
+
+    <!-- ALERT BAR -->
+    <div class="alert-bar">
+        <span class="alert-icon">📢</span>
+        NOMOR YANG DIPANGGIL: ANK-002
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <!-- NOMOR DIPANGGIL -->
+        <div class="card card-current">
+            <div class="card-header">📍 NOMOR DIPANGGIL</div>
+            <div class="queue-number">ANK-002</div>
+            <div class="queue-info">
+                <div class="queue-patient">ba***</div>
+                <div class="queue-service">
+                    <span class="queue-service-icon">🏥</span>
+                    <span>Poli Anak/Imunisasi</span>
+                </div>
+                <div class="badge badge-priority">⭐ PRIORITAS</div>
+                <div class="queue-time">⏱️ Dipanggil: 16:58</div>
+            </div>
+        </div>
+
+        <!-- ANTREAN BERIKUTNYA -->
+        <div class="card card-next">
+            <div class="card-header">📋 ANTREAN BERIKUTNYA</div>
+            <div style="background: rgba(245, 158, 11, 0.2); padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 18px; font-weight: 700; color: #fbbf24;">
+                2 MENUNGGU
+            </div>
+            <ul class="queue-list">
+                <li class="queue-item">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span class="queue-item-status">NEXT</span>
+                            <span class="queue-item-number">ANK-003</span>
+                        </div>
+                        <div class="queue-item-service">p** - Poli Anak/Imunisasi</div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                            <span style="background: #ef4444; color: white; padding: 4px 8px; border-radius: 4px; font-size: 14px; font-weight: 700;">PRIORITAS</span>
+                            <span class="queue-item-time">10 mnt</span>
+                        </div>
+                    </div>
+                </li>
+                <li class="queue-item">
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span class="queue-item-number">PU-001</span>
+                        </div>
+                        <div class="queue-item-service">l** - Poli Umum</div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                            <span style="background: #4b5563; color: white; padding: 4px 8px; border-radius: 4px; font-size: 14px; font-weight: 700;">UMUM</span>
+                            <span class="queue-item-time">8 mnt</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- STATISTIK HARI INI -->
+        <div class="card card-stats">
+            <div class="card-header">📊 STATISTIK HARI INI - 24/04/2026</div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value total">5</div>
+                    <div class="stat-label">Total Pasien</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value waiting">2</div>
+                    <div class="stat-label">Menunggu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value completed">2</div>
+                    <div class="stat-label">Selesai</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value priority">3</div>
+                    <div class="stat-label">Prioritas</div>
+                </div>
+            </div>
+
+            <div class="stats-completed">
+                <div class="completed-title">⏳ Terakhir Selesai</div>
+                <ul class="completed-list">
+                    <li class="completed-item">
+                        <span class="completed-number">ANK-001</span>
+                        <span class="completed-service">Poli Anak/Imunisasi</span>
+                        <span class="completed-time">16:36</span>
+                    </li>
+                    <li class="completed-item">
+                        <span class="completed-number">GIG-001</span>
+                        <span class="completed-service">Poli Gigi</span>
+                        <span class="completed-time">16:36</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Auto refresh setiap 7 detik | UPTD Puskesmas Tawanga | v1.0.0
+    </div>
+</body>
+</html>
